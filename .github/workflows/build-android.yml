@@ -49,12 +49,18 @@ jobs:
         run: |
           npx expo prebuild --platform android --no-install --clean
           echo "android.kotlinVersion=1.9.25" >> android/gradle.properties
+          if [ -f node_modules/react-native/gradle/libs.versions.toml ]; then
+            sed -i 's/kotlin = "1\.9\.24"/kotlin = "1.9.25"/g' node_modules/react-native/gradle/libs.versions.toml
+            grep "kotlin" node_modules/react-native/gradle/libs.versions.toml || true
+          fi
+          sed -i "s/1\.9\.24/1.9.25/g" android/build.gradle || true
+          cat android/build.gradle | grep -i kotlin || true
 
       - name: Build Android APK
         working-directory: mobile/android
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon -x lint -Pandroid.kotlinVersion=1.9.25
+          ./gradlew assembleRelease --no-daemon -x lint -Pandroid.kotlinVersion=1.9.25 -PkotlinVersion=1.9.25
 
       - name: Rename APK output
         run: |
