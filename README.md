@@ -35,6 +35,10 @@ pingchat/
         └── screens/            # Login, ChatsList, ChatRoom, NewChat, ChatInfo
 ```
 
+## Live Deployment
+- **Backend (Render)**: `https://pingchat-server-ijoj.onrender.com` (health: `/api/health`)
+- **Android APK (GitHub Releases)**: `https://github.com/mzazi89/pingchat/releases/latest`
+
 ## Quick Start
 
 ### 1. Start the Backend Server

@@ -1,12 +1,12 @@
-import { Platform } from 'react-native';
+declare const process: { env?: Record<string, string | undefined> } | undefined;
 
 /**
- * Default backend URL:
- * - Android Emulator: http://10.0.2.2:3001
- * - iOS Simulator / Web: http://localhost:3001
- * - Physical Device: change this on the Login screen to your computer's LAN IP (e.g. http://192.168.1.42:3001)
+ * Default backend URL points to the live Render Web Service.
+ * Override with EXPO_PUBLIC_SERVER_URL at build time, or tap "Edit" on the
+ * Login screen to connect to a local server (e.g. http://192.168.1.42:3001).
  */
 export const DEFAULT_SERVER_URL =
-  Platform.OS === 'android' ? 'http://10.0.2.2:3001' : 'http://localhost:3001';
+  (typeof process !== 'undefined' && process?.env?.EXPO_PUBLIC_SERVER_URL) ||
+  'https://pingchat-server-ijoj.onrender.com';
 
 export const QUICK_REACTIONS = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
