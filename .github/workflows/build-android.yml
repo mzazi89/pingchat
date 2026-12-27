@@ -1,0 +1,80 @@
+name: Build & Publish Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "mobile/**"
+      - ".github/workflows/build-android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    name: Build Android Release APK
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Install mobile dependencies
+        run: npm install --no-audit --no-fund --legacy-peer-deps
+
+      - name: Typecheck TypeScript
+        run: npx tsc --noEmit
+
+      - name: Generate native Android project (Expo Prebuild)
+        env:
+          CI: "1"
+        run: npx expo prebuild --platform android --no-install --clean
+
+      - name: Build Android APK
+        working-directory: mobile/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon -x lint
+
+      - name: Rename APK output
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk android/app/build/outputs/apk/release/PingChat-v1.0.0.apk
+          ls -lh android/app/build/outputs/apk/release/PingChat-v1.0.0.apk
+
+      - name: Upload APK as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PingChat-Android-APK
+          path: mobile/android/app/build/outputs/apk/release/PingChat-v1.0.0.apk
+          retention-days: 30
+
+      - name: Publish APK to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0-android
+          name: PingChat Android v1.0.0
+          body: |
+            Automated Android APK build of **PingChat** (React Native + Expo + Socket.io).
+
+            - Download `PingChat-v1.0.0.apk` below to install on Android.
+            - If prompted, allow installing apps from unknown sources.
+          files: mobile/android/app/build/outputs/apk/release/PingChat-v1.0.0.apk
+          make_latest: "true"

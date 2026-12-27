@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Local backend data
+server/data/
+
+# Expo & React Native
+.expo/
+dist/
+web-build/
+android/
+ios/
+
+# Env & secrets
+.env
+.env.*
+*.keystore
+*.jks
+*.p12
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db

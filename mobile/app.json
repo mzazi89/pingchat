@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "PingChat",
+    "slug": "pingchat",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "backgroundColor": "#008069"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.pingchat.app"
+    },
+    "android": {
+      "package": "com.pingchat.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#008069"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
