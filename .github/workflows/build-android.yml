@@ -46,13 +46,15 @@ jobs:
       - name: Generate native Android project (Expo Prebuild)
         env:
           CI: "1"
-        run: npx expo prebuild --platform android --no-install --clean
+        run: |
+          npx expo prebuild --platform android --no-install --clean
+          echo "android.kotlinVersion=1.9.25" >> android/gradle.properties
 
       - name: Build Android APK
         working-directory: mobile/android
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon -x lint
+          ./gradlew assembleRelease --no-daemon -x lint -Pandroid.kotlinVersion=1.9.25
 
       - name: Rename APK output
         run: |
